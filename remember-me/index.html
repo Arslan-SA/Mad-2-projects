@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>Remember Me — Your little corner</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <style>
+    :root { color-scheme: light; --ink:#252a27; --muted:#7b817b; --green:#557963; --line:#e8e8e1; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:48px 20px; background:radial-gradient(ellipse at 12% 8%,#e7eee4 0,transparent 32%),radial-gradient(ellipse at 90% 85%,#f4e9d9 0,transparent 30%),#f7f5f0; color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    button,input,textarea { font:inherit; }
+    .shell { max-width:1040px; margin:0 auto; }
+    .topline { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; color:var(--muted); font-size:13px; letter-spacing:.04em; }
+    .brand { display:flex; align-items:center; gap:9px; font-weight:700; color:#435d4b; }
+    .brand-mark { display:grid; place-items:center; width:32px; height:32px; border-radius:11px; background:#dce8dc; font-size:17px; }
+    .date { padding:8px 12px; border:1px solid #e6e5dc; border-radius:99px; background:#ffffff8a; }
+    .hero { margin:0 0 28px; }
+    .eyebrow { margin:0 0 8px; color:var(--green); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { margin:0; font-family:Georgia,"Times New Roman",serif; font-size:clamp(36px,6vw,56px); font-weight:500; letter-spacing:-.045em; }
+    .intro { margin:10px 0 0; color:var(--muted); font-size:15px; line-height:1.6; }
+    .layout { display:grid; grid-template-columns:1.12fr .88fr; gap:18px; align-items:start; }
+    .column { display:grid; gap:18px; }
+    .card { padding:23px; border:1px solid #e9e8e1; border-radius:20px; background:#fffefa; box-shadow:0 8px 30px #303b2710; }
+    .card-head { display:flex; align-items:flex-start; gap:13px; margin-bottom:19px; }
+    .icon { flex:none; display:grid; place-items:center; width:42px; height:42px; border-radius:14px; background:#edf2e9; font-size:20px; }
+    .card h2 { margin:1px 0 4px; font-size:16px; letter-spacing:-.02em; }
+    .hint { margin:0; color:var(--muted); font-size:13px; line-height:1.45; }
+    label { display:block; margin:0 0 8px; color:#606860; font-size:12px; font-weight:700; }
+    input,textarea { display:block; width:100%; padding:13px 14px; border:1px solid var(--line); border-radius:12px; outline:0; background:#fff; color:var(--ink); transition:border-color .18s,box-shadow .18s; }
+    input::placeholder,textarea::placeholder { color:#adb2aa; }
+    input:focus,textarea:focus { border-color:#89a18c; box-shadow:0 0 0 4px #89a18c20; }
+    textarea { min-height:126px; resize:vertical; line-height:1.55; }
+    .actions { display:flex; gap:9px; margin-top:12px; }
+    .btn { min-height:42px; padding:0 16px; border:0; border-radius:11px; background:var(--green); color:white; font-weight:700; font-size:13px; cursor:pointer; transition:transform .15s,background .15s; }
+    .btn:hover { transform:translateY(-1px); background:#456650; }
+    .btn.secondary { border:1px solid var(--line); background:white; color:#59615a; }
+    .btn.secondary:hover { background:#f5f5f0; }
+    .btn.danger { color:#9c5a51; }
+    .preview { padding:21px; border-radius:16px; background:#f3f5ef; }
+    .preview-label { margin:0 0 7px; color:#788276; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .preview p { margin:0; overflow-wrap:anywhere; font-family:Georgia,"Times New Roman",serif; font-size:20px; line-height:1.45; }
+    .preview p.empty { color:#a2a89f; font-size:16px; font-style:italic; }
+    .preview + .preview { margin-top:10px; }
+    .visit { display:flex; align-items:center; justify-content:space-between; margin-top:16px; padding:13px 15px; border:1px solid var(--line); border-radius:13px; color:#6d756c; font-size:12px; }
+    .visit strong { color:#3e5645; font-size:13px; }
+    .foot { margin:23px 0 0; text-align:center; color:#a0a49c; font-size:12px; }
+    @media(max-width:700px) { body { padding:27px 15px; } .layout { grid-template-columns:1fr; } .card { padding:19px; } .topline { margin-bottom:24px; } }
+  </style>
+</head>
+<body>
+  <div id="app" class="shell">
+    <div class="topline"><div class="brand"><span class="brand-mark">✦</span> little things</div><span class="date">A space just for you</span></div>
+    <header class="hero"><p class="eyebrow">Your personal corner</p><h1>Remember Me <span aria-hidden="true">📝</span></h1><p class="intro">A name, a thought, a little note to your future self.<br>Keep the things you want close.</p></header>
+    <main class="layout">
+      <div class="column">
+        <section class="card">
+          <div class="card-head"><span class="icon">👋</span><div><h2>Save your name</h2><p class="hint">We’ll remember you next time you visit.</p></div></div>
+          <label for="name">YOUR NAME</label><input id="name" v-model="name" placeholder="What should we call you?" autocomplete="given-name">
+          <div class="actions"><button class="btn" @click="saveName">Save name <span aria-hidden="true">→</span></button></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><span class="icon">💌</span><div><h2>A personal note</h2><p class="hint">A thought worth keeping, just for you.</p></div></div>
+          <label for="note">YOUR NOTE</label><textarea id="note" v-model="note" placeholder="Write something you’d like to remember…"></textarea>
+          <div class="actions"><button class="btn" @click="saveNote">Save note <span aria-hidden="true">→</span></button><button class="btn secondary danger" @click="deleteNote">Clear note</button></div>
+        </section>
+      </div>
+      <div class="column">
+        <section class="card">
+          <div class="card-head"><span class="icon">☁️</span><div><h2>Just for this visit</h2><p class="hint">A temporary message that resets when you leave.</p></div></div>
+          <label for="message">TEMPORARY MESSAGE</label><input id="message" v-model="message" placeholder="A little reminder for today…">
+          <div class="actions"><button class="btn" @click="saveMessage">Keep for now <span aria-hidden="true">→</span></button></div>
+        </section>
+        <section class="card">
+          <div class="card-head"><span class="icon">🌱</span><div><h2>Your keepsakes</h2><p class="hint">A gentle reminder of what you’ve saved.</p></div></div>
+          <div class="preview"><div class="preview-label">A note from you</div><p :class="{empty: !savedNote}">{{ savedNote || 'Your note will find a home here.' }}</p></div>
+          <div class="preview"><div class="preview-label">For this visit</div><p :class="{empty: !savedMessage}">{{ savedMessage || 'Nothing temporary saved yet.' }}</p></div>
+          <div class="visit"><span>Last time you stopped by</span><strong>{{ lastVisited }}</strong></div>
+        </section>
+      </div>
+    </main>
+    <p class="foot">Made for the things you don’t want to forget ✨</p>
+  </div>
+  <script>
+    const { createApp, ref } = Vue;
+    createApp({
+      setup() {
+        const name = ref(localStorage.getItem("username") || "");
+        const note = ref("");
+        const savedNote = ref(localStorage.getItem("note") || "");
+        const message = ref("");
+        const savedMessage = ref(sessionStorage.getItem("message") || "");
+        const lastVisited = ref("");
+        function saveName() { localStorage.setItem("username", name.value); }
+        function saveNote() { localStorage.setItem("note", note.value); savedNote.value = note.value; }
+        function deleteNote() { localStorage.removeItem("note"); savedNote.value = ""; note.value = ""; }
+        function saveMessage() { sessionStorage.setItem("message", message.value); savedMessage.value = message.value; }
+        const today = new Date().toLocaleDateString();
+        document.cookie = "lastVisited=" + encodeURIComponent(today) + "; max-age=89000; path=/; SameSite=Lax";
+        const cookie = document.cookie.split("; ").find(row => row.startsWith("lastVisited="));
+        lastVisited.value = cookie ? decodeURIComponent(cookie.split("=").slice(1).join("=")) : "Not available";
+        return { name, note, savedNote, message, savedMessage, lastVisited, saveName, saveNote, deleteNote, saveMessage };
+      }
+    }).mount("#app");
+  </script>
+</body>
+</html>
