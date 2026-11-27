@@ -1,0 +1,36 @@
+1. What you will build
+A registration form with these fields:
+- Full name
+- Email address
+- Phone number
+- Password
+- Confirm password
+Validation requirements:
+Field	Rule
+Name	Required, minimum 3 characters
+Email	Required, valid email format
+Phone	Exactly 10 digits, starts with 6–9
+Password	Minimum 8 characters
+Confirm password	Must match password
+
+When all fields are valid, enable the Register button. On submission, show a success message.
+2. Concepts you must implement
+This project is designed to cover the course concepts:
+Course concept	Where you will use it
+v-model	Bind all form inputs
+.trim	Remove whitespace from name/email
+.lazy	Use on one input to update on change
+.number	Use on a numeric input
+v-if	Display validation errors
+v-show	Display a success message
+@submit.prevent	Prevent page reload
+.prevent	Prevent default form behavior
+.stop	Stop event propagation
+.once	Run an event handler once
+.self	Handle clicks only on the element itself
+Regex	Validate email and phone
+Custom validation	Check password length
+Cross-field validation	Compare password and confirmation
+computed	Calculate whether the form is valid
+novalidate	Disable browser-native form validation
+methods	Handle registration

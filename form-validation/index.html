@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+        <h1>Student Registration</h1>
+        <p class="subtitle">Create your student account</p>
+
+        <form @submit.prevent="handleSubmit" novalidate>
+
+            <!-- Full Name -->
+            <label>Full Name</label>
+            <input
+                type="text"
+                v-model.trim="name"
+                placeholder="Enter your name"
+            >
+            <p class="error" v-if="nameError">{{ nameError }}</p>
+
+            <!-- Email -->
+            <label>Email Address</label>
+            <input
+                type="email"
+                v-model.trim="email"
+                placeholder="Enter your email"
+            >
+            <p class="error" v-if="emailError">{{ emailError }}</p>
+
+            <!-- Phone -->
+            <label>Phone Number</label>
+            <input
+                type="text"
+                v-model.lazy="phone"
+                placeholder="10-digit phone number"
+            >
+            <p class="error" v-if="phoneError">{{ phoneError }}</p>
+
+            <!-- Age -->
+            <label>Age</label>
+            <input
+                type="number"
+                v-model.number="age"
+                placeholder="Enter your age"
+            >
+            <p class="error" v-if="ageError">{{ ageError }}</p>
+
+            <!-- Password -->
+            <label>Password</label>
+            <input
+                type="password"
+                v-model="password"
+                placeholder="Minimum 8 characters"
+            >
+            <p class="error" v-if="passwordError">{{ passwordError }}</p>
+
+            <!-- Confirm Password -->
+            <label>Confirm Password</label>
+            <input
+                type="password"
+                v-model="confirmPassword"
+                placeholder="Confirm your password"
+            >
+            <p class="error" v-if="passwordMatchError">
+                {{ passwordMatchError }}
+            </p>
+
+            <button type="submit" :disabled="!isFormValid">
+                Register
+            </button>
+
+            <p class="success" v-show="submitted">
+                Registration successful!
+            </p>
+
+        </form>
+
+        <!-- Event modifiers demonstration -->
+        <div class="help-box" @click.self="showHelp">
+            <button type="button" @click.once="showHelp">
+                Show Help
+            </button>
+            <p v-if="helpMessage">{{ helpMessage }}</p>
+        </div>
+
+        <button type="button" @click.stop="resetForm">
+            Reset Form
+        </button>
+
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
